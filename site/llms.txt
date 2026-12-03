@@ -10,7 +10,8 @@
 - [二手零件與設備](https://www.datasys.com.tw/parts.html): NetApp FAS、DS224C/DS212C 硬碟櫃、Cisco Nexus 現貨，90 天保固，急件報價
 - [Storage 短期租賃](https://www.datasys.com.tw/rental.html): NetApp FAS 短租，最短 30 天，適用機房搬遷、POC 測試、維修過渡
 - [資訊安全](https://www.datasys.com.tw/security.html): Palo Alto Networks 次世代防火牆銷售與建置
-- [AI 解決方案](https://www.datasys.com.tw/ai.html): AI Agent 導入、自動化流程開發、SaaS 規劃
+- [AI 解決方案](https://www.datasys.com.tw/ai.html): 企業 AI 治理、Xparse AI Ruler、AI Agent 與流程需求諮詢
+- [Xparse AI Ruler](https://www.datasys.com.tw/xparse.html): 企業 AI 治理與 GPU 資源管理，涵蓋已接入的模型權限、Token 用量與預算、稽核紀錄及產品展示
 - [成功案例](https://www.datasys.com.tw/cases.html): 客戶自建置後維護合約持續簽訂至今
 - [關於我們](https://www.datasys.com.tw/about.html): 2007 年成立、認證資格、地址與聯絡方式
 - [聯絡我們／詢價](https://www.datasys.com.tw/contact.html): 電話 02-2697-3311、02-2697-3312，email sales@datasys.com.tw，新北市汐止區新台五路一段99號31樓之3

@@ -30,5 +30,5 @@
   if (companyFooter && !companyFooter.querySelector('a[href="/privacy-policy"]')) {
     companyFooter.insertAdjacentHTML('beforeend', '<span data-legal-links><a href="/privacy-policy">隱私權政策</a><a href="/data-deletion">資料刪除說明</a></span>');
   }
-  document.body.insertAdjacentHTML('beforeend', `<div class="sticky-cta" aria-label="快速聯絡"><a class="call" href="tel:0226973311" data-cta-location="sticky_mobile">電話詢價</a><a class="request" data-track-cta data-cta-location="sticky_mobile" href="/contact.html">填寫需求</a></div>`);
+  if (!document.querySelector('.sticky-cta')) document.body.insertAdjacentHTML('beforeend', `<div class="sticky-cta" aria-label="快速聯絡"><a class="call" href="tel:0226973311" data-cta-location="sticky_mobile">電話詢價</a><a class="request" data-track-cta data-cta-location="sticky_mobile" href="/contact.html">填寫需求</a></div>`);
 })();

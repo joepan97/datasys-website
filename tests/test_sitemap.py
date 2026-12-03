@@ -14,6 +14,7 @@ EXPECTED_URLS = (
     'https://www.datasys.com.tw/rental.html',
     'https://www.datasys.com.tw/security.html',
     'https://www.datasys.com.tw/ai.html',
+    'https://www.datasys.com.tw/xparse.html',
     'https://www.datasys.com.tw/cases.html',
     'https://www.datasys.com.tw/about.html',
     'https://www.datasys.com.tw/contact.html',
