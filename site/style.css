@@ -45,6 +45,7 @@ svg.i{width:1em;height:1em;vertical-align:-0.125em}
 .hero.hero-home{background:linear-gradient(100deg,rgba(5,29,58,.82) 0%,rgba(7,42,82,.60) 45%,rgba(11,59,111,.22) 100%),url(image/hero-home.webp?v=20261110) center/cover no-repeat;padding:96px 0 88px}
 .hero.hero-ai{background:linear-gradient(100deg,rgba(5,29,58,.80) 0%,rgba(7,42,82,.55) 50%,rgba(7,42,82,.18) 100%),url(image/hero-ai.webp?v=20261110) center/cover no-repeat;padding:88px 0 80px}
 .hero.hero-storage{background:linear-gradient(100deg,rgba(5,29,58,.86) 0%,rgba(7,42,82,.66) 50%,rgba(11,59,111,.30) 100%),url(image/storage-closeup.webp?v=20261110) center/cover no-repeat}
+.hero.hero-lto{background:linear-gradient(100deg,rgba(5,29,58,.85) 0%,rgba(7,42,82,.62) 45%,rgba(11,59,111,.22) 100%),url(image/hero-lto.webp?v=20261110) center/cover no-repeat;padding:88px 0 80px}
 .hero .kicker{color:#ffc27d;font-weight:700;letter-spacing:2px;font-size:14px;margin-bottom:10px}
 .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.35;margin-bottom:14px}
 .hero .lead{font-size:17px;color:#d7e5f4;max-width:720px;margin-bottom:26px}
@@ -291,3 +292,13 @@ a.card:hover .more{letter-spacing:.04em}
 
 /* product gallery thumbnails (lto page) */
 .card .thumb{display:block;width:100%;height:auto;border-radius:8px;margin:0 0 12px;background:#f1f5f9}
+
+/* LTO hero variant B2: product card grid */
+.hero.hero-split .wrap.hero-flex{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.hero-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hero-card{background:#fff;border-radius:12px;padding:10px 10px 6px;box-shadow:0 12px 28px rgba(0,0,0,.30)}
+.hero-card img{display:block;width:100%;height:auto;border-radius:6px}
+.hero-card span{display:block;text-align:center;font-size:14.5px;font-weight:700;color:#0b3b6f;padding:8px 0 3px}
+@media(max-width:1000px){.hero.hero-split .wrap.hero-flex{grid-template-columns:1fr;gap:26px}
+.hero-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,auto);overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hero-card{scroll-snap-align:start;padding:8px 8px 4px}}
