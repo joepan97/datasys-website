@@ -46,13 +46,15 @@ class NotFoundPageTest(unittest.TestCase):
 
 
 class LogoMarkupTest(unittest.TestCase):
-    def test_all_primary_pages_have_well_formed_logo_image_markup(self):
-        expected = '<img src="image/datasys-logo.png?v=20261110" alt="元僑科技 DataSys" width="130" height="43">'
-        for name in PAGES:
-            html = (ROOT / 'site' / name).read_text(encoding='utf-8')
+    def test_site_headers_use_the_svg_logo_with_matching_dimensions(self):
+        site = ROOT / 'site'
+        pages = (*PAGES, 'xparse.html', '404.html', 'data-deletion/index.html', 'privacy-policy/index.html')
+        for name in pages:
+            html = (site / name).read_text(encoding='utf-8')
+            prefix = '/' if name == '404.html' else '../' if '/' in name else ''
             with self.subTest(page=name):
-                self.assertEqual(html.count(expected), 1)
-                self.assertNotIn('v=20261110 alt=', html)
+                self.assertRegex(html, rf'<img src="{prefix}image/datasys-logo\.svg\?v=\d{{8}}" alt="元僑科技 DataSys" width="540" height="135">')
+        self.assertTrue((site / 'image' / 'datasys-logo.svg').is_file())
 
 
 if __name__ == '__main__':
