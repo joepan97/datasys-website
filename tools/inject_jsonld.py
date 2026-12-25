@@ -51,11 +51,10 @@ PAGES = {
     'netapp.html': ('netapp.html', None), 'lto.html': ('lto.html', None),
     'parts.html': ('parts.html', None), 'rental.html': ('rental.html', None),
     'security.html': ('security.html', None), 'ai.html': ('ai.html', 'AI 解決方案'),
-    'xparse.html': ('xparse.html', 'Xparse AI Ruler'),
     'cases.html': ('cases.html', None), 'about.html': ('about.html', None),
     'contact.html': ('contact.html', None),
-    'privacy-policy/index.html': ('privacy-policy', None),
-    'data-deletion/index.html': ('data-deletion', None),
+    'privacy-policy/index.html': ('privacy-policy/', None),
+    'data-deletion/index.html': ('data-deletion/', None),
 }
 
 def clean_text(fragment):
@@ -74,12 +73,7 @@ def build_graph(fname, page_html):
                       'provider': {'@id': BASE + '#organization'},
                       'areaServed': {'@type': 'Country', 'name': 'Taiwan'}, 'url': item})
     crumbs = [{'@type': 'ListItem', 'position': 1, 'name': '首頁', 'item': BASE}]
-    if key == 'xparse.html':
-        graph.append({'@type': 'SoftwareApplication', '@id': item + '#software',
-                      'name': 'Xparse AI Ruler', 'applicationCategory': 'BusinessApplication',
-                      'url': item, 'publisher': {'@type': 'Organization', 'name': 'futurenest'}})
-        crumbs.append({'@type': 'ListItem', 'position': 2, 'name': 'AI 解決方案', 'item': BASE + 'ai.html'})
-    crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': fallback if key in ('ai.html', 'xparse.html') else name, 'item': item})
+    crumbs.append({'@type': 'ListItem', 'position': len(crumbs) + 1, 'name': fallback if key == 'ai.html' else name, 'item': item})
     graph.append({'@type': 'BreadcrumbList', 'itemListElement': crumbs})
     faqs = re.findall(r'<details class="faq"><summary>(.*?)</summary>(.*?)</details>', page_html, flags=re.S)
     if faqs:

@@ -48,7 +48,7 @@ class NotFoundPageTest(unittest.TestCase):
 class LogoMarkupTest(unittest.TestCase):
     def test_site_headers_use_the_svg_logo_with_matching_dimensions(self):
         site = ROOT / 'site'
-        pages = (*PAGES, 'xparse.html', '404.html', 'data-deletion/index.html', 'privacy-policy/index.html')
+        pages = (*PAGES, '404.html', 'data-deletion/index.html', 'privacy-policy/index.html')
         for name in pages:
             html = (site / name).read_text(encoding='utf-8')
             prefix = '/' if name == '404.html' else '../' if '/' in name else ''

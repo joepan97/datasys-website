@@ -34,11 +34,11 @@ class HomepageHeroTest(unittest.TestCase):
         self.assertEqual(actions, [('contact.html', '洽詢設備與維護'), ('ai.html', '了解企業 AI 治理')])
         self.assertIn('href="tel:0226973311"', html.split('</header>', 1)[0])
 
-    def test_home_ai_scenario_points_to_xparse(self):
+    def test_home_ai_scenario_points_to_ai_overview(self):
         html = (ROOT / 'site/index.html').read_text(encoding='utf-8')
         scenario = html.split('03 / 企業 AI', 1)[1].split('</article>', 1)[0]
         self.assertIn('權限・用量・紀錄', scenario)
-        self.assertIn('href="xparse.html"', scenario)
+        self.assertIn('href="ai.html"', scenario)
         self.assertNotIn('想用 AI 自動化內部流程', scenario)
 
 

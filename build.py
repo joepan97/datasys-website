@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""元僑科技官網原型建置腳本：python3 build.py 產生 site/*.html"""
-import os
-import sys
+"""舊版原型預覽：python3 build.py --output 新目錄。不可用來重建正式站。"""
+import argparse
+from pathlib import Path
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+ROOT = Path(__file__).resolve().parent
 
 NAV = [
     ("index.html", "首頁"),
@@ -135,7 +135,7 @@ def page(fname, title, desc, body):
 </body>
 </html>"""
     html = iconify(html)
-    with open(os.path.join(OUT, fname), "w", encoding="utf-8") as f:
+    with (output_dir / fname).open("x", encoding="utf-8") as f:
         f.write(html)
     print("built", fname)
 
@@ -615,25 +615,24 @@ PAGES = [
      "NetApp 儲存、LTO 磁帶、二手零件、Storage 租賃詢價——電話 02-2697-3311，或填寫表單，我們將盡快回覆。", CONTACT),
 ]
 
-arguments = sys.argv[1:]
-output_dir = OUT
-if "--output" in arguments:
-    output_index = arguments.index("--output")
-    if output_index + 1 >= len(arguments):
-        raise SystemExit("--output requires a directory")
-    output_dir = arguments[output_index + 1]
-    del arguments[output_index:output_index + 2]
-requested = arguments
-pages_to_build = [] if requested == ["404.html"] else [
-    entry for entry in PAGES if not requested or entry[0] in requested
-]
-for fname, title, desc, body in pages_to_build:
-    page(fname, title, desc, body)
-if not requested or "404.html" in requested:
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "404.html"), encoding="utf-8") as source:
-        not_found_html = source.read()
-    with open(os.path.join(output_dir, "404.html"), "w", encoding="utf-8") as destination:
-        destination.write(not_found_html)
-    print("built 404.html")
-print("done:", len(pages_to_build), "pages ->", OUT)
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', required=True, type=Path, help='全新預覽目錄，不得位於 site/ 內')
+parser.add_argument('pages', nargs='*')
+args = parser.parse_args()
+output_dir = args.output.resolve()
+site = (ROOT / 'site').resolve()
+if output_dir == site or site in output_dir.parents:
+    parser.error('拒絕覆寫正式站 site/')
+unknown = set(args.pages) - {entry[0] for entry in PAGES} - {'404.html'}
+if unknown:
+    parser.error('未知頁面：' + ', '.join(sorted(unknown)))
+if output_dir.exists():
+    parser.error('請指定尚不存在的預覽目錄')
+output_dir.mkdir(parents=True, exist_ok=False)
+for entry in PAGES:
+    if not args.pages or entry[0] in args.pages:
+        page(*entry)
+if not args.pages or '404.html' in args.pages:
+    with (output_dir / '404.html').open('xb') as destination:
+        destination.write((ROOT / '404.html').read_bytes())
+print('preview:', output_dir)
